@@ -216,3 +216,10 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+*.xlsx
+~$*
+__pycache__/
+*.pyc
+venv/
+.env
