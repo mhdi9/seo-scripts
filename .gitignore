@@ -223,3 +223,6 @@ __pycache__/
 *.pyc
 venv/
 .env
+# Crawler recovery data (may contain site content)
+Crawler/*.checkpoint.sqlite3*
+Crawler/.crawl-*.xlsx
