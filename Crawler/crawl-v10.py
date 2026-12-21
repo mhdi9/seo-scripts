@@ -6,7 +6,7 @@ import tempfile
 import threading
 import math
 import os
-from pathlib import Path
+from pathlib import Path, PureWindowsPath
 import random
 import re
 import signal
@@ -938,7 +938,12 @@ def recover_checkpoint(source, output_path=None):
         COLLECT_INTERNAL_LINKS = metadata["collect_internal_links"]
     finally:
         connection.close()
-    target = Path(output_path) if output_path else Path(metadata["output"])
+    if output_path is not None:
+        target = Path(output_path)
+    else:
+        # Checkpoints can move between Windows and POSIX machines.
+        filename = PureWindowsPath(metadata["output"]).name
+        target = OUTPUT_DIRECTORY / filename
     save_results(target, resolve_missing=False)
 
 
