@@ -1,0 +1,8 @@
+beautifulsoup4
+# Preferred HTML parser. The crawler can fall back to html.parser.
+lxml
+openpyxl>=3.1.5
+pandas
+playwright
+requests
+tqdm
