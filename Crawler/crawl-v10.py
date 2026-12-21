@@ -27,7 +27,7 @@ from playwright.sync_api import sync_playwright
 from tqdm import tqdm
 
 
-SCRIPT_DIRECTORY = Path(__file__).resolve().parent
+OUTPUT_DIRECTORY = Path(__file__).resolve().parent / "outputs"
 
 # Main crawl data (same information as the original script)
 data = []
@@ -195,18 +195,18 @@ SKIPPED_HREF_PREFIXES = ("mailto:", "tel:", "javascript:", "data:")
 
 
 def build_output_path(name="site_crawl"):
-    """Create a unique timestamped Excel path next to this script."""
+    """Create a unique timestamped Excel path in the outputs folder beside this script."""
     # Remove characters that are not allowed in Windows file names (e.g. ":" in ports).
     safe_name = re.sub(r'[<>:"/\\|?*]', "_", name)
 
     timestamp = datetime.now().strftime("%Y-%m-%d_%H-%M-%S")
-    candidate = SCRIPT_DIRECTORY / f"{safe_name}_{timestamp}.xlsx"
+    candidate = OUTPUT_DIRECTORY / f"{safe_name}_{timestamp}.xlsx"
 
     # Normally the timestamp is enough. The counter also prevents overwriting
     # when the function is called more than once during the same second.
     counter = 2
-    while candidate.exists():
-        candidate = SCRIPT_DIRECTORY / f"{safe_name}_{timestamp}_{counter}.xlsx"
+    while candidate.exists() or Path(str(candidate) + ".checkpoint.sqlite3").exists():
+        candidate = OUTPUT_DIRECTORY / f"{safe_name}_{timestamp}_{counter}.xlsx"
         counter += 1
 
     return candidate
