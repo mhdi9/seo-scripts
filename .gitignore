@@ -226,3 +226,5 @@ venv/
 # Crawler recovery data (may contain site content)
 Crawler/*.checkpoint.sqlite3*
 Crawler/.crawl-*.xlsx
+
+/Crawler/outputs/
